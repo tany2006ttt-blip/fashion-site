@@ -1,0 +1,405 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;500;600;700&display=swap');
+
+
+:root {
+    --black: #0b0b0d;
+    --white: #ffffff;
+    --soft: #f5f5f5;
+
+    --cherry: #b1123a;
+    --cherry-dark: #7a0c28;
+
+    --gray: #9a9a9a;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: "Press Start 2P", monospace;
+    background: var(--black);
+    color: var(--white);
+    line-height: 1.6;
+    font-size: 12px;
+}
+
+
+.container {
+    width: 1100px;
+    margin: 0 auto;
+}
+
+
+.logo,
+.hero-content h1,
+.editorial h2,
+.moodboard h2 {
+    font-family: "Orbitron", sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+
+.header {
+    padding: 25px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    background: var(--black);
+}
+
+.logo {
+    font-size: 18px;
+    color: var(--white);
+}
+
+.nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: var(--gray);
+    font-size: 10px;
+    transition: 0.3s;
+}
+
+.nav a:hover {
+    color: var(--cherry);
+}
+
+
+.hero {
+    height: 100vh;
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background: url('https://i.pinimg.com/1200x/5b/cc/5f/5bcc5ffc8b14cfa650fb1c05789a1b52.jpg') center/cover no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content h1 {
+    font-size: 52 px;
+    font-weight: 700;
+}
+
+
+.subtitle {
+    font-size: 10px;
+    margin: 15px 0;
+    color: #e0e0e0;
+    letter-spacing: 1px;
+}
+
+
+.btn {
+    padding: 12px 20px;
+    background: var(--cherry);
+    color: white;
+
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 10px;
+}
+
+.btn:hover {
+    background: var(--cherry-dark);
+    transform: translateY(-2px);
+}
+
+
+.editorial {
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.editorial .container {
+    max-width: 750px;
+}
+
+.editorial h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.editorial p {
+    color: var(--gray);
+    font-size: 10px;
+    margin-bottom: 10px;
+}
+
+
+.moodboard {
+    padding: 80px 20px;
+    background: #0f0f12;
+    text-align: center;
+}
+
+.moodboard h2 {
+    font-size: 22px;
+    margin-bottom: 30px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+
+.tile {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.3s;
+}
+
+/* overlay */
+.tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    opacity: 0;
+    transition: 0.3s;
+    z-index: 1;
+}
+
+/* hover text */
+.hover-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+    font-size: 10px;
+    text-align: center;
+
+    opacity: 0;
+    transform: translateY(10px);
+    transition: 0.3s;
+
+    z-index: 2;
+}
+
+/* hover effects */
+.tile:hover::before {
+    opacity: 1;
+}
+
+.tile:hover .hover-text {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.tile:hover img {
+    transform:
+
+
+e(1.05);
+}
+
+
+.footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    color: var(--gray);
+    font-size: 10px;
+}
+
+
+max-width: 768px {
+
+    .container {
+        width: 90%;
+    }
+
+    .hero-content h1 {
+        font-size: 28px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+} 
+
+/* =========================
+   STYLES PAGE
+========================= */
+
+.styles-hero {
+    padding: 120px 20px 80px;
+    text-align: center;
+}
+
+.styles-hero h1 {
+    font-size: 64px;
+    margin-bottom: 20px;
+}
+
+.styles-hero p {
+    color: var(--gray);
+}
+
+.style-block {
+    max-width: 900px;
+    margin: 120px auto;
+    padding: 0 20px;
+}
+
+.style-block h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 72px;
+    color: var(--cherry);
+    margin-bottom: 30px;
+}
+
+.style-block img {
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+    margin-bottom: 30px;
+}
+
+.style-block p {
+    color: var(--gray);
+    max-width: 700px;
+    margin-bottom: 20px;
+}
+
+.style-block a {
+    color: white;
+    text-decoration: none;
+    border-bottom: 1px solid var(--cherry);
+    transition: 0.3s;
+}
+
+.style-block a:hover {
+    color: var(--cherry);
+}
+
+.history-banner {
+    text-align: center;
+    padding: 120px 20px;
+}
+
+.history-banner h2 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.history-banner p {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    color: var(--gray);
+}
+
+/* =========================
+   GALLERY PAGE
+========================= */
+
+.gallery-hero {
+    text-align: center;
+    padding: 100px 20px 70px;
+}
+
+.gallery-hero h1 {
+    font-size: 70px;
+    color: var(--cherry);
+    margin-bottom: 15px;
+}
+
+.gallery-hero p {
+    color: var(--gray);
+}
+
+/* PINTEREST STYLE */
+
+.gallery-grid {
+    max-width: 1400px;
+    margin: 0 auto 100px;
+    padding: 0 30px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.gallery-item {
+    transition: 0.3s;
+}
+
+.gallery-item:hover {
+    transform: translateY(-8px);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-item p {
+    margin-top: 10px;
+
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+
+    color: white;
+}
+
+/* Адаптив */
+
+@media (max-width: 1000px) {
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-hero h1 {
+        font-size: 40px;
+    }
+
+}
