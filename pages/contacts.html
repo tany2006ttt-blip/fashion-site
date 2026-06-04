@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты</title>
+
+    <link rel="stylesheet" href="../styles/style.css">
+</head>
+<body>
+
+
+
+<header class="header">
+    <div class="container">
+
+        <div class="logo">
+            UNIQUE STYLE
+        </div>
+
+        <nav class="nav">
+            <a href="../index.html">Главная</a>
+            <a href="styles.html">Стили</a>
+            <a href="history.html">История</a>
+            <a href="gallery.html">Галерея</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero contact-hero">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <h1>КОНТАКТЫ И СТИЛЬ</h1>
+    <p>Где искать одежду и как найти свой стиль</p>
+    </div>
+
+</section>
+
+<!-- MAP -->
+<section class="map-section">
+
+    <h2>Где можно найти стиль</h2>
+
+    <p>
+        Одежду можно искать не только онлайн — но и в реальных пространствах.
+        Например, в Санкт-Петербурге есть место, которое вдохновляет на стиль.
+    </p>
+
+    <div class="map-wrapper">
+
+    <iframe 
+        src="https://yandex.ru/map-widget/v1/?ll=30.3579%2C59.9231&z=16&pt=30.355520,59.922025,pm2rdm" 
+        width="100%" 
+        height="400" 
+        frameborder="0">
+    </iframe>
+
+</div>
+
+</section>
+
+<!-- SHOPS -->
+<section class="shops-section">
+
+    <h2>Где покупать одежду</h2>
+
+    <ul>
+        <li><a href="https://www.befree.ru" target="_blank">Befree</a> — базовый street стиль</li>
+
+        <li><a href="https://www.wildberries.ru" target="_blank">Wildberries</a> — огромный выбор</li>
+
+        <li><a href="https://www.ozon.ru" target="_blank">Ozon</a> — доступная мода</li>
+
+        <li><a href="https://www.asos.com" target="_blank">ASOS</a> — тренды и микс стилей</li>
+
+        <li>Vintage / секонд-хенд — уникальные вещи</li>
+    </ul>
+
+</section>
+
+<!-- QUIZ -->
+<section class="contact-quiz">
+
+    <h2>Узнай свой стиль</h2>
+
+    <p>Ответь на вопросы и мы подберём тебе стиль</p>
+
+    <label>Ты чаще выбираешь:</label>
+    <select id="q1">
+        <option value="grunge">Оверсайз, клетка, потертости</option>
+        <option value="y2k">Блестящее, яркое, розовое</option>
+        <option value="gothic">Чёрное, кружево, кожа</option>
+        <option value="streetwear">Худи, кроссовки, комфорт</option>
+        <option value="avantgarde">Необычные формы и эксперимент</option>
+    </select>
+
+    <label>Как ты относишься к вниманию людей?</label>
+    <select id="q2">
+        <option value="gothic">Мне всё равно</option>
+        <option value="y2k">Я люблю внимание</option>
+        <option value="streetwear">Мне комфорт важнее</option>
+        <option value="grunge">Я не стараюсь выделяться</option>
+        <option value="avantgarde">Я хочу быть уникальным</option>
+    </select>
+
+    <label>Твой идеальный образ:</label>
+    <select id="q3">
+        <option value="streetwear">Удобный и простой</option>
+        <option value="y2k">Яркий и заметный</option>
+        <option value="gothic">Тёмный и загадочный</option>
+        <option value="grunge">Небрежный и свободный</option>
+        <option value="avantgarde">Как арт-объект</option>
+    </select>
+
+    <button class="btn" onclick="getStyle()">
+        Узнать стиль
+    </button>
+
+    <div id="result" style="margin-top:20px;"></div>
+
+</section>
+
+<section class="contact-email">
+
+    <p>Связаться со мной:</p>
+
+    <a href="mailto:tany2006ttt@gmail.com">
+        tany2006ttt@gmail.com
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>
+        © 2026 Fashion | Unique styles project
+    </p>
+</footer>
+
+<script src="../script.js"></script>
+
+<script>
+function getStyle() {
+
+    const answers = [
+        document.getElementById("q1").value,
+        document.getElementById("q2").value,
+        document.getElementById("q3").value
+    ];
+
+    // считаем баллы
+    let score = {
+        grunge: 0,
+        y2k: 0,
+        gothic: 0,
+        streetwear: 0,
+        avantgarde: 0
+    };
+
+    answers.forEach(a => {
+        score[a]++;
+    });
+
+    // ищем максимум
+    let result = Object.keys(score).reduce((a, b) =>
+        score[a] > score[b] ? a : b
+    );
+
+    const styles = {
+        grunge: "🖤 Твой стиль — GRUNGE. Свобода, хаос и естественность.",
+        y2k: "💖 Твой стиль — Y2K. Яркость, блеск и ностальгия 2000-х.",
+        gothic: "🕷 Твой стиль — GOTHIC. Темнота, эстетика и загадочность.",
+        streetwear: "👟 Твой стиль — STREETWEAR. Комфорт и городская культура.",
+        avantgarde: "🎭 Твой стиль — AVANT-GARDE. Ты как живое искусство."
+    };
+
+    document.getElementById("result").innerHTML =
+        "<h3>" + styles[result] + "</h3>";
+
+    // сохраняем результат
+    localStorage.setItem("styleResult", styles[result]);
+}
+</script>
+
+</body>
+</html>
